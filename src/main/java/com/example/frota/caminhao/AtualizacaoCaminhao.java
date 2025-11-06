@@ -22,7 +22,16 @@ public record AtualizacaoCaminhao(
 	    Double cargaMaxima,
 	    
 	    @NotNull(message = "Marca é obrigatória")
-	    Long marcaId
+	    Long marcaId,
+	    
+	    @NotNull(message = "Comprimento é obrigatório")
+	    Double comprimento,
+	    
+	    @NotNull(message = "Largura é obrigatória")
+	    Double largura,
+	    
+	    @NotNull(message = "Altura é obrigatória")
+	    Double altura
 	) {}
 
 

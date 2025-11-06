@@ -1,34 +1,32 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/head :: head('Listagem Marcas')}"></head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Listagem Marca')}"></head>
 <body>
-<header th:replace="~{fragmentos/header :: header(activePage='marca')}"></header>
-    <h1> Lista da Marca</h1>
-    <a href="/marca/formulario">Novo</a>
-    <table>
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Pais</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="marca : ${lista}">
-                <td th:text="${marca.nome}"></td>
-                <td th:text="${marca.pais}"></td>
-                 
-                <td>
-					<a th:href="@{/marca/formulario?id={id}(id=${marca.id})}"><button>Editar</button></a> 
-					
-					<form action="/marca" method="post">
-						<input type="hidden" name="_method" value="delete">
-						<input type="hidden" name="id" th:value="${marca.id}">
-						<input type="submit" value="Excluir">
-					</form>
-				</td>
-            </tr>
-        </tbody>
-    </table>
+<header th:replace="~{fragmentos/header :: header(activePage='Marca')}"></header>
+<div class="container-fluid" style="max-width: 900px; margin: 0 auto;">
+    <h2 class="text-center">Lista de Marcas</h2>
+    <a th:href="@{/marca/formulario}" class="btn btn-success mb-2">Nova Marca</a>
+
+    <div th:if="${listaMarcas.size() > 0}">
+        <table class="table table-hover table-responsive-xl">
+            <thead class="thead-light">
+                <tr>
+                    <th>Nome</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="marca : ${listaMarcas}">
+                    <td th:text="${marca.nome}"></td>
+                    <td>
+                        <a th:href="@{'/marca/formulario/' + ${marca.id}}" class="btn btn-sm btn-primary">Editar</a>
+                        <a th:href="@{'/marca/delete/' + ${marca.id}}" class="btn btn-sm btn-danger">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div th:replace="~{fragmentos/footer :: footer}"></div>
 </body>
 </html>

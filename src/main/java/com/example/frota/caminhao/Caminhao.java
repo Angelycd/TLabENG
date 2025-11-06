@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -37,6 +38,26 @@ public class Caminhao {
 	private String placa;
 	private double cargaMaxima;
 	private int ano;
+	private double comprimento;
+    private double largura;     
+    private double altura;     
+    private double fatorCubagem = 300;
+    
+    public double getVolume() {
+        return comprimento * largura * altura; // m³
+    }
+
+    public double getPesoCubado() {
+        return getVolume() * fatorCubagem; // kg
+    }
+    
+   /* @Transient
+    private double metragemCubica;
+    
+    //Metodo para calcular a metragem cubica
+    public double getMetragemCubica() {
+    	return comprimento * largura * altura;
+    }
 
 	public Caminhao(CadastroCaminhao dados, Marca marca) {
 		this.modelo = dados.modelo();
@@ -44,6 +65,10 @@ public class Caminhao {
 		this.cargaMaxima = dados.cargaMaxima();
 		this.marca = marca;
 		this.ano= dados.ano();
+		this.comprimento = dados.comprimento();
+		this.largura = dados.largura();
+		this.altura = dados.altura();
+		
 	}
 	public Caminhao(AtualizacaoCaminhao dados, Marca marca) {
 		this.modelo = dados.modelo();
@@ -51,6 +76,9 @@ public class Caminhao {
 		this.cargaMaxima = dados.cargaMaxima();
 		this.marca = marca;
 		this.ano= dados.ano();
+		this.comprimento = dados.comprimento();
+		this.largura = dados.largura();
+		this.altura = dados.altura();
 	}
 	
 	public void atualizarInformacoes(AtualizacaoCaminhao dados, Marca marca) {
@@ -64,6 +92,12 @@ public class Caminhao {
 			this.marca = marca;
 		if (dados.ano() != 0)
 			this.ano = dados.ano();
+		if (dados.comprimento() != 0)
+			this.comprimento = dados.comprimento();
+		if (dados.largura() != 0)
+			this.largura = dados.largura();
+		if (dados.altura() != 0)
+			this.altura = dados.altura();
 	}
-	
+	*/
 }
